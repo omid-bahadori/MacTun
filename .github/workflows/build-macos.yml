@@ -1,0 +1,20 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application bundle
+        run: bash scripts/package-macos.sh
+      - name: Upload macOS app
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacTun-macos
+          path: dist/MacTun-macos.zip
+          if-no-files-found: error
