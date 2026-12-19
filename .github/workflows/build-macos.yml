@@ -7,7 +7,9 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    # macos-13 is an Intel runner available on standard GitHub Actions plans.
+    # macos-14 currently resolves to an unsupported arm64 runner for this repo.
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
       - name: Build application bundle
